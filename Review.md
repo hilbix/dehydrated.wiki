@@ -1,10 +1,12 @@
+Sample [`config`](config) and [`hook.sh`](hook.sh)
+
 # This fork of `dehydrated` is code reviewed
 
 I do not review it to check it for errors.  I do review it such, that I am certain, nobody introduces harmful things, for example things, which break my setup.
 
 All important issues (important from my perspective) found with source review are noted here.
 
-> I currently run `dehydrated` with a minimum setup and a hook.  Hence I need compatibility to, how it was at the beginning.  Things before v0.3.0 are documented out of my memory.
+> I currently run `dehydrated` with a [minimum setup](config) and a [hook](hook.sh).  Hence I need compatibility to, how it was at the beginning.  Things before v0.3.0 are documented out of my memory.
 
 ## Review status
 
@@ -31,13 +33,13 @@ Note:
 
 ## d5b285868e35992027599d25411d80dfd0bf1048
 
-- `config.sh` was renamed to `config`
+- `config.sh` was renamed to [`config`](config)
 
 > `mv config.sh config`
 
 ## v0.2.0
 
-- `hook.sh` may see a new action `unchanged_cert`.  In my case this is simply ignored.
+- [`hook.sh`](hook.sh) may see a new action `unchanged_cert`.  In my case this is simply ignored.
 
 > Update `hook.sh` accordingly
 
