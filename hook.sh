@@ -32,7 +32,7 @@ esac && exit
 
 {
 echo
-echo "error code $?, call was:
+echo "error code $?, call was:"
 printf ' %q' "$0" "$@"
 echo "Press Return to continue"
 } >&2
