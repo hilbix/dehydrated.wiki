@@ -1,7 +1,7 @@
 - Sample [`config`](config) and [`hook.sh`](hook.sh) (both are in the "current" directory)
 - `dehydrated` is checked out in subdirectory `letsencypt.sh` and called from the "current" directory with following script:
 
-  ```
+```
 export LC_ALL=C.UTF-8
 exec letsencrypt.sh/letsencrypt.sh -c "$@"
 ```
