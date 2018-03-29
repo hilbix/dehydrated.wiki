@@ -1,4 +1,46 @@
 #!/bin/bash
+#
+# How to use this hook:
+#
+# 1) create user 'letsencrypt' in group 'letsencrypt' on the system.
+#	exmaple /etc/passwd (1666 is group 'letsencrypt' on my system):
+#
+#	letsencrypt:x:1666:1666::/etc/letsencrypt:/usr/sbin/nologin
+#
+# 2) Restrict the group 'letsencrypt' to SFTP-only:
+#	example entry for /etc/sshd/sshd.config:
+#
+#	Match Group letsencrypt
+#	#  PrintMotd no
+#	#  AuthorizedKeysFile auth_%u
+#	  AllowTcpForwarding no
+#	  X11Forwarding no
+#	  ChrootDirectory %h
+#	  ForceCommand internal-sftp -u 022
+#
+# 3) On the destination, as root, create directory /etc/letsencrypt
+#	mkdir -m 755 /etc/letsencrypt
+#	cd /etc/letsencrypt
+#	mkdir -m 750 .ssh
+#	chown letsencrypt:letsencrypt .ssh
+#	mkdir -m 2755 certs
+#	chown letsencrypt:wwwrun certs
+#	mkdir -m 755 web
+#	chown letsencrypt:letsencrypt web
+#
+# That's it.  Now all you need to do is, to read the certs from certs/
+# and route requests to /.well-known/ to the web/.well-known/ directory.
+#
+# Notes:
+#
+# The routing of the requests are done on mu loadbalancer using HAproxy and NginX.
+# (As ssh-requests to my public web-services always terminate on the LB anyway.)
+#
+# If you do not want to open SSH on your Loadbalancers, you can use a jumphost,
+# just use .ssh/config on your machine which does LE for you.
+#
+# Only chrooted SFTP access is required on the LB, so very low security risk!
+
 
 sftpdeploy()
 {
