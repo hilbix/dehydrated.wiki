@@ -2,12 +2,17 @@
 #
 # How to use this hook:
 #
-# 1) create user 'letsencrypt' in group 'letsencrypt' on the system.
-#	exmaple /etc/passwd (1666 is group 'letsencrypt' on my system):
+# 1) create user 'letsencrypt' in group 'letsencrypt' on the destination.
+#	Example: (change 1666 accordingly or remove these options to use the system specific IDs)
+#
+#	groupadd --gid 1666 letsencrypt
+#	useradd -u 1666 -c '' -d /etc/letsencrypt -e '' -g letsencrypt -s /usr/sbin/nologin letsencrypt
+#
+#	This gives the example /etc/passwd:
 #
 #	letsencrypt:x:1666:1666::/etc/letsencrypt:/usr/sbin/nologin
 #
-# 2) Restrict the group 'letsencrypt' to SFTP-only:
+# 2) Restrict the group 'letsencrypt' to SFTP-only in destination:
 #	example entry for /etc/sshd/sshd.config:
 #
 #	Match Group letsencrypt
@@ -66,7 +71,7 @@ case "$1" in
 deploy_challenge)	sftp -b- -o StrictHostKeyChecking=no "letsencrypt@$2" <<<"put '.acme-challenges/$3' 'web/.well-known/acme-challenge/'";;
 clean_challenge)	sftp -b- "letsencrypt@$2" <<<"rm 'web/.well-known/acme-challenge/$3'";;
 deploy_cert)		sftp -b- "letsencrypt@$2" <<<"mkdir 'certs/$2'"
-			sftp -b- "letsencrypt@$2" < <(sftpdeploy "$@")
+			sftp -b- "letsencrypt@$2" < <(sftpdeploy "$@") && touch "updates/$2"
 			;;
 unchanged_cert)		true;;	# just ignore
 *)			false;;
@@ -79,3 +84,4 @@ printf ' %q' "$0" "$@"
 echo "Press Return to continue"
 } >&2
 read
+
