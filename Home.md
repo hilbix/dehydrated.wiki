@@ -16,7 +16,7 @@ But I have no plan to update this here from upstream, as reviewing it is probabl
 - 7111 lines [`acme.sh`](https://github.com/acmesh-official/acme.sh)
 - 1802 lines [`dehydrated.sh`](https://github.com/dehydrated-io/dehydrated)
 - 1078 lines [`letsencrypt.sh`](https://github.com/bruncsak/ght-acme.sh)
-- 0435 lines [`bacme`](https://gitlab.com/sinclair2/bacme/blob/master/bacme) no DNS, no account-reuse
+- 0435 lines [`bacme`](https://gitlab.com/sinclair2/bacme) no DNS, no account-reuse
 
 My requirements:
 
