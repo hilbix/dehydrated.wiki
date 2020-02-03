@@ -2,6 +2,7 @@ This here is based on the ACMEv1 variant of `dehydrated`.
 
 - In 2019-10 it stopped working for new accounts.
 - In 2020-06 it will stop working for new domains on existing accounts.
+- In 2021-06 it will stop working for existing domains.
 
 Hence I need to replace it.  Currently I have no idea of the outcome.
 
