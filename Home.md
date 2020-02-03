@@ -54,6 +54,7 @@ Following path is likely:
 
 - Whatever is needed for this is probably taken out of some other of the scripts found out there
 - This probably will be done on demand as soon as I need a Wildcard Domain
+- I currently have no idea how to support DNS validation, as my DNS is based on very static zone files
 
 **Step 3:** Add account creation plus revoking
 
