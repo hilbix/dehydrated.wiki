@@ -76,7 +76,7 @@ Following path is likely:
 - "secure" means no dangerous code
 - "secure" means no dangerous operations
 - "configurable" means very easy configuration, best: for each single thing there is a single configuration file plus a directory to split such a config into it's disjunct administrative parts if needed.
-- "configurable" means that configuration is kept in a separate `git` repository
+- "configurable" means that configuration can be kept in a separate `git` repository
 - "configurable" means that it can be adapted to new needs easily
 - "redundant" you must be able to restart from scratch on a new machine without losing anything
 - "redundant" also means, that some machines to update might be down
