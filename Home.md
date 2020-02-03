@@ -65,3 +65,19 @@ Following path is likely:
 - This stops including other code fragments, so it becomes a single file
 - This also refactors the code to make it more simple
 - This then is WiP for the future
+
+**Notes:**
+
+- "readable" means readable for me, not for you
+- "KISS" means easy for me, not for you
+- "DRY" means ultra-dry.  2 similar lines are ok.  3 similar lines or 2 equal lines are a definitive no-go
+- "secure" means not "protecting itself" but "not requiring any security holes anywhere"
+- "secure" means it can be run in a DMZ or Intranet
+- "secure" means no dangerous code
+- "secure" means no dangerous operations
+- "configurable" means very easy configuration, best: a single text file
+- "configurable" means that configuration is kept in a separate `git` repository
+- "configurable" means that it can be adapted to new needs easily
+- "redundant" you must be able to restart from scratch on a new machine without losing anything
+- "redundant" also means, that some machines to update might be down
+- "down" means, that renew must work if a single service machine is up, running and reachable
