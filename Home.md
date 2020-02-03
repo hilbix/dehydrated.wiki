@@ -1,3 +1,5 @@
+> I'll put the link to the new repo here.  This repo then will be archived.
+
 This here is based on the ACMEv1 variant of `dehydrated`.
 
 - In 2019-10 it stopped working for new accounts.
