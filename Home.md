@@ -75,7 +75,7 @@ Following path is likely:
 - "secure" means it can be run in a DMZ or Intranet
 - "secure" means no dangerous code
 - "secure" means no dangerous operations
-- "configurable" means very easy configuration, best: a single text file
+- "configurable" means very easy configuration, best: one single text file for each one thing
 - "configurable" means that configuration is kept in a separate `git` repository
 - "configurable" means that it can be adapted to new needs easily
 - "redundant" you must be able to restart from scratch on a new machine without losing anything
