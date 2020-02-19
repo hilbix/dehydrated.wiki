@@ -38,25 +38,30 @@
 #
 # Notes:
 #
-# The routing of the requests are done on mu loadbalancer using HAproxy and NginX.
+# The routing of the requests are done on my loadbalancer using HAproxy and NginX.
 # (As ssh-requests to my public web-services always terminate on the LB anyway.)
 #
 # If you do not want to open SSH on your Loadbalancers, you can use a jumphost,
-# just use .ssh/config on your machine which does LE for you.
+# just use .ssh/config on your machine where this here runs on.
 #
-# Only chrooted SFTP access is required on the LB, so very low security risk!
+# Only chrooted SFTP access is required on the LB, so this is a very low security risk!
 
 
 sftpdeploy()
 {
 all="${3%.pem}full.pem"
 cat "$3" "$5" > "$all"
+dh=()
+for a in dhparam2048.pem dhparam4096.pem
+do
+	[ -f "${3%/*}/$a" ] && dh+=("${3%/*}/$a")
+done
 
-for a in "$3" "$4" "$5" "$6" "$all"
+for a in "$3" "$4" "$5" "$6" "$all" "${dh[@]}"
 do
 	echo "put '$a' 'certs/$2/'"
 done
-for a in "$3" "$all"
+for a in "$3" "$all" "${dh[@]}"
 do
 	echo "chmod 640 'certs/$2/${a##*/}'"
 done
