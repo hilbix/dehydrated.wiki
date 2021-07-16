@@ -78,15 +78,19 @@ clean_challenge)	sftp -b- "letsencrypt@$2" <<<"rm 'web/.well-known/acme-challeng
 deploy_cert)		sftp -b- "letsencrypt@$2" <<<"mkdir 'certs/$2'"
 			sftp -b- "letsencrypt@$2" < <(sftpdeploy "$@") && touch "updates/$2"
 			;;
-unchanged_cert)		true;;	# just ignore
-*)			false;;
+startup_hook)		true;;	# ignored for now
+unchanged_cert)		true;;	# ignored for now
+generate_csr)		true;;	# ignored for now
+exit_hook)		true;;	# ignored for now
+this_hookscript_is_broken__dehydrated_is_working_fine__please_ignore_unknown_hooks_in_your_script)	true;;
+*)			printf 'WARNING! Unknown hook ignored: %q\r\n' "$1" >&2;;
 esac && exit
 
 {
 echo
 echo "error code $?, call was:"
 printf ' %q' "$0" "$@"
-echo "Press Return to continue"
+printf '\nPress Return to continue:'
 } >&2
 read
 
