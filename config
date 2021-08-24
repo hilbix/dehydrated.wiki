@@ -2,5 +2,5 @@
 WELLKNOWN="${BASEDIR}/.acme-challenges"
 HOOK=./hook.sh
 PRIVATE_KEY_RENEW="no"
-CONTACT_EMAIL=webmaster@scylla-charybdis.com
+CONTACT_EMAIL=webmaster@example.com
 
