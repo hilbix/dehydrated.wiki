@@ -49,26 +49,26 @@
 
 sftpdeploy()
 {
-all="${3%.pem}full.pem"
-cat "$3" "$5" > "$all"
-dh=()
-for a in dhparam2048.pem dhparam4096.pem
-do
+  all="${3%.pem}full.pem"
+  cat "$3" "$5" > "$all"
+  dh=()
+  for a in dhparam2048.pem dhparam4096.pem
+  do
 	[ -f "${3%/*}/$a" ] && dh+=("${3%/*}/$a")
-done
+  done
 
-for a in "$3" "$4" "$5" "$6" "$all" "${dh[@]}"
-do
+  for a in "$3" "$4" "$5" "$6" "$all" "${dh[@]}"
+  do
 	echo "put '$a' 'certs/$2/'"
-done
-for a in "$3" "$all" "${dh[@]}"
-do
+  done
+  for a in "$3" "$all" "${dh[@]}"
+  do
 	echo "chmod 640 'certs/$2/${a##*/}'"
-done
-for a in "$4" "$5" "$6"
-do
+  done
+  for a in "$4" "$5" "$6"
+  do
 	echo "chmod 644 'certs/$2/${a##*/}'"
-done
+  done
 }
 
 HERE="$(dirname "$0")" &&
@@ -87,10 +87,9 @@ this_hookscript_is_broken__dehydrated_is_working_fine__please_ignore_unknown_hoo
 esac && exit
 
 {
-echo
-echo "error code $?, call was:"
-printf ' %q' "$0" "$@"
-printf '\nPress Return to continue:'
+  printf '\r\nerror code %s, call was:\r\n' "$?"
+  printf ' %q\r\n' "$0" "$@"
+  printf 'Press Return to continue: '
 } >&2
 read
 
