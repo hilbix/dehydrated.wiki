@@ -72,24 +72,29 @@ sftpdeploy()
 }
 
 HERE="$(dirname "$0")" &&
+while
+
 case "$1" in
-deploy_challenge)	sftp -b- -o StrictHostKeyChecking=no "letsencrypt@$2" <<<"put '.acme-challenges/$3' 'web/.well-known/acme-challenge/'";;
-clean_challenge)	sftp -b- "letsencrypt@$2" <<<"rm 'web/.well-known/acme-challenge/$3'";;
-deploy_cert)		sftp -b- "letsencrypt@$2" <<<"mkdir 'certs/$2'"
+(deploy_challenge)	sftp -b- -o StrictHostKeyChecking=no "letsencrypt@$2" <<<"put '.acme-challenges/$3' 'web/.well-known/acme-challenge/'";;
+(clean_challenge)	sftp -b- "letsencrypt@$2" <<<"rm 'web/.well-known/acme-challenge/$3'";;
+(deploy_cert)		sftp -b- "letsencrypt@$2" <<<"mkdir 'certs/$2'"
 			sftp -b- "letsencrypt@$2" < <(sftpdeploy "$@") && touch "updates/$2"
 			;;
-startup_hook)		true;;	# ignored for now
-unchanged_cert)		true;;	# ignored for now
-generate_csr)		true;;	# ignored for now
-exit_hook)		true;;	# ignored for now
-this_hookscript_is_broken__dehydrated_is_working_fine__please_ignore_unknown_hooks_in_your_script)	true;;
-*)			printf 'WARNING! Unknown hook ignored: %q\r\n' "$1" >&2;;
+(startup_hook)		true;;	# ignored for now
+(unchanged_cert)	true;;	# ignored for now
+(generate_csr)		true;;	# ignored for now
+(exit_hook)		true;;	# ignored for now
+(this_hookscript_is_broken__dehydrated_is_working_fine__please_ignore_unknown_hooks_in_your_script)	true;;
+(sync_cert)		sync;;	# not much to do here
+(*)			printf 'WARNING! Unknown hook ignored: %q\r\n' "$1" >&2;;
 esac && exit
 
 {
   printf '\r\nerror code %s, call was:\r\n' "$?"
   printf ' %q\r\n' "$0" "$@"
-  printf 'Press Return to continue: '
+  printf 'Press Return to retry, EOF to exit: '
 } >&2
-read
+read	# fails if no stdin/tty, this is intentional
+
+do echo RETRYING >&2; done
 
